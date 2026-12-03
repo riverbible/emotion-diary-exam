@@ -16,6 +16,12 @@ function App() {
         leftChild={<Button text="Left" />}
         rightChild={<Button text="Right"/>}
       />
+      <Button text={'123'} type={"POSITIVE"}
+      onClick={()=>console.log("positive")}
+      />
+      <Button text={'123'} type={"NEGATIVE"}
+      onClick={()=>console.log("negative")}
+      />
       <Routes>
         <Route path='/' element={<Home />} />
         <Route path='/new' element={<New />} />
