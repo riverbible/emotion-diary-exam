@@ -7,7 +7,10 @@ import Edit from './pages/Edit'
 import NotFound from './pages/NotFound'
 import Header from './components/Header'
 import Button from './components/Button'
-import { useEffect, useReducer, useRef, useState } from 'react'
+import { createContext, useEffect, useReducer, useRef, useState } from 'react'
+
+const DiaryStateContext = createContext();
+const DiaryDispatchContext = createContext();
 
 const mockData = [
   {
@@ -91,29 +94,17 @@ function App() {
   }
 
   return (
-    <div>
-      <Header
-        title={"header"}
-        leftChild={<Button text="Left" />}
-        rightChild={<Button text="Right" />}
-      />
-      <Button text={'다이어리 생성'} type={"POSITIVE"}
-        onClick={() => onCreate(new Date(), 1, "Hello")}
-      />
-      <Button text={'다이어리 수정'}
-        onClick={() => onUpdate(1, new Date(), 3, "수정된 내용")}
-      />
-      <Button text={'다이어리 삭제'}
-        onClick={() => onDelete(1)}
-      />
-      <Routes>
-        <Route path='/' element={<Home />} />
-        <Route path='/new' element={<New />} />
-        <Route path='/edit/:id' element={<Edit />} />
-        <Route path='/diary/:id' element={<Diary />} />
-        <Route path='*' element={<NotFound />} />
-      </Routes>
-    </div>
+    <DiaryStateContext.Provider value={data}>
+      <DiaryDispatchContext.Provider value={{ onCreate, onUpdate, onDelete }}>
+        <Routes>
+          <Route path='/' element={<Home />} />
+          <Route path='/new' element={<New />} />
+          <Route path='/edit/:id' element={<Edit />} />
+          <Route path='/diary/:id' element={<Diary />} />
+          <Route path='*' element={<NotFound />} />
+        </Routes>
+      </DiaryDispatchContext.Provider >
+    </DiaryStateContext.Provider>
   )
 }
 
