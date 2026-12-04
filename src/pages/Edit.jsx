@@ -4,26 +4,14 @@ import Header from '../components/Header';
 import Button from '../components/Button';
 import { DiaryStateContext, DiaryDispatchContext } from '../App';
 import Editor from '../components/Editor';
+import UseDiary from '../hooks/useDiary';
 
 const Edit = () => {
   const { id } = useParams();
-  const nav = useNavigate();
-  const data = useContext(DiaryStateContext);
   const { onDelete, onUpdate } = useContext(DiaryDispatchContext);
-  const [curDiaryItem, setCurDiaryItem] = useState(null);
+  const nav = useNavigate();
 
-  useEffect(() => {
-    const currentDiaryItem = data.find(
-      (item) => String(item.id) == String(id)
-    )
-
-    if (!currentDiaryItem) {
-      window.alert('존재하지 않는 일기입니다.')
-      nav('/', { replace: true })
-    }
-
-    setCurDiaryItem(currentDiaryItem)
-  }, [id, data, nav])
+  const curDiaryItem = UseDiary(id)
 
   const onClickDelete = () => {
     if (window.confirm('일기를 정말 삭제할까요?')) {
