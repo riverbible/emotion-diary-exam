@@ -1,12 +1,20 @@
 import React from 'react'
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import Header from '../components/Header';
+import Button from '../components/Button';
 
 const Edit = () => {
   const params = useParams();
-  console.log(params);
+  const nav = useNavigate();
   return (
     <div>
-      {params.id}의 Edit 페이지
+      <Header title={"수정하기"}
+        leftChild={<Button
+        onClick={()=>nav(-1)}
+        text={"뒤로가기"}/>}
+        rightChild={<Button
+        onClick={()=>nav(-1)}
+        text={"삭제하기"} type={"NEGATIVE"}/>} />
     </div>
   )
 }
