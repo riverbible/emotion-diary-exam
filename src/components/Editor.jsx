@@ -4,6 +4,7 @@ import EmotionItem from './EmotionItem'
 import Button from './Button'
 import { useNavigate } from 'react-router-dom'
 import { emotionList } from '../util/content'
+import { getStringDate } from '../util/getStringDate'
 
 const Editor = ({ initData, onSubmit }) => {
   const nav = useNavigate();
@@ -44,7 +45,10 @@ const Editor = ({ initData, onSubmit }) => {
     <div className='Editor'>
       <section className="date-section">
         <h4>오늘의 날짜</h4>
-        <input type="date" name='createdDate' onChange={onChangeInput} />
+        <input type="date"
+          value={getStringDate(input.createdDate)}
+          name='createdDate'
+          onChange={onChangeInput} />
       </section>
       <section className="emotion-section">
         {emotionList.map((item) => (
