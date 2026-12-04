@@ -1,17 +1,26 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './Editor.css'
 import EmotionItem from './EmotionItem'
 import Button from './Button'
 import { useNavigate } from 'react-router-dom'
 import { emotionList } from '../util/content'
 
-const Editor = ({ onSubmit }) => {
+const Editor = ({ initData, onSubmit }) => {
   const nav = useNavigate();
   const [input, setInput] = useState({
     createdDate: new Date(),
     emotionId: 1,
     content: ""
   })
+
+  useEffect(() => {
+    if (initData) {
+      setInput({
+        ...initData,
+        createdDate: new Date(initData.createdDate)
+      })
+    }
+  }, [initData])
 
   const onChangeInput = (e) => {
     let name = e.target.name;
