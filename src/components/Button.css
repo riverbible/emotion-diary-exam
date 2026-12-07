@@ -1,11 +1,13 @@
+/* Button.css (전체) */
 .Button {
-  background-color: rgb(236, 236, 236);
-  cursor: pointer;
+  background-color: var(--sub-bg);
+  /* ✅ */
   border: none;
   padding: 10px 20px;
   font-size: 18px;
-  white-space: nowrap;
   border-radius: 5px;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 .Button.POSITIVE {
@@ -14,6 +16,6 @@
 }
 
 .Button.NEGATIVE {
-  color: #fff;
   background-color: rgb(253, 86, 95);
+  color: #fff;
 }

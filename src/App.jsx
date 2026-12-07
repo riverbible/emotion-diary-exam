@@ -8,9 +8,11 @@ import NotFound from './pages/NotFound'
 import Header from './components/Header'
 import Button from './components/Button'
 import { createContext, useEffect, useReducer, useRef, useState } from 'react'
+import ThemeToggle from './components/ThemeToggle'
 
 export const DiaryStateContext = createContext();
 export const DiaryDispatchContext = createContext();
+export const ThemeContext = createContext();
 
 const mockData = [
   {
@@ -60,9 +62,22 @@ const reducer = (state, action) => {
 }
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    localStorage.getItem('theme') || 'light'
+  })
   const [data, dispatch] = useReducer(reducer, []);
   const idRef = useRef(0);
   const [isDataLoaded, setIsDataLoaded] = useState(false)
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    localStorage.setItem('theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme(theme == 'dark' ? 'light' : 'dark');
+  }
+
   useEffect(() => {
     const storedData = localStorage.getItem('diary')
 
@@ -127,17 +142,20 @@ function App() {
   }
 
   return (
-    <DiaryStateContext.Provider value={data}>
-      <DiaryDispatchContext.Provider value={{ onCreate, onUpdate, onDelete }}>
-        <Routes>
-          <Route path='/' element={<Home />} />
-          <Route path='/new' element={<New />} />
-          <Route path='/edit/:id' element={<Edit />} />
-          <Route path='/diary/:id' element={<Diary />} />
-          <Route path='*' element={<NotFound />} />
-        </Routes>
-      </DiaryDispatchContext.Provider >
-    </DiaryStateContext.Provider>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      <ThemeToggle />
+      <DiaryStateContext.Provider value={data}>
+        <DiaryDispatchContext.Provider value={{ onCreate, onUpdate, onDelete }}>
+          <Routes>
+            <Route path='/' element={<Home />} />
+            <Route path='/new' element={<New />} />
+            <Route path='/edit/:id' element={<Edit />} />
+            <Route path='/diary/:id' element={<Diary />} />
+            <Route path='*' element={<NotFound />} />
+          </Routes>
+        </DiaryDispatchContext.Provider >
+      </DiaryStateContext.Provider>
+    </ThemeContext.Provider>
   )
 }
 

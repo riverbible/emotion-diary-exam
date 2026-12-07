@@ -25,17 +25,14 @@ const DiaryList = ({ data }) => {
   const onChangeSortType = (e) => {
     setSortType(e.target.value)
   }
-  
-  const getSortedData = () => {
-    // 1. 원본 data 대신 검색 필터링된 데이터를 먼저 가져옵니다.
-    const searchedData = getSearchedData()
 
-    // 2. 필터링된 데이터를 정렬합니다.
-    return searchedData.toSorted((a, b) => {
-      if (sortType === 'oldest') {
+  const getSortedData = () => {
+    return getSearchedData().toSorted((a, b) => {
+      if (sortType == 'oldest') {
         return Number(a.createdDate) - Number(b.createdDate)
       } else {
         return Number(b.createdDate) - Number(a.createdDate)
+
       }
     })
   }
