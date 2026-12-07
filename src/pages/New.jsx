@@ -10,7 +10,7 @@ const New = () => {
   const nav = useNavigate()
   const { onCreate } = useContext(DiaryDispatchContext);
 
-  useTitle('새 일기 쓰기')
+  useTitle('오늘의 컨디션 작성하기')
 
   const onSubmit = (input) => {
     onCreate(
@@ -22,11 +22,11 @@ const New = () => {
   }
   return (
     <div>
-      <Header title={"새 일기 쓰기"}
+      <Header title={"작성하기"}
         leftChild={<Button text={"< 뒤로가기"}
           onClick={() => nav(-1)} />}
       />
-      <Editor onSubmit={onSubmit}/>
+      <Editor onSubmit={onSubmit} />
     </div>
   )
 }

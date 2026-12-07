@@ -9,7 +9,7 @@ const Home = () => {
   const [pivotDate, setPivotDate] = useState(new Date())
   const data = useContext(DiaryStateContext)
 
-  useTitle('감정일기장')
+  useTitle('나의 기록들')
 
   const onIncrementMonth = () => {
     setPivotDate(
@@ -36,7 +36,7 @@ const Home = () => {
     )
 
     return data.filter((item) => {
-      const itemTime = new Date(item.createdDate).getTime(); // 문자열이어도 숫자로 변환됨
+      const itemTime = new Date(item.createdDate).getTime();
       return beginTime <= itemTime && itemTime <= endTime;
     });
   }

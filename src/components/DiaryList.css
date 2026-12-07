@@ -16,3 +16,19 @@
 .DiaryList .menu-bar button {
   flex: 1;
 }
+
+/* DiaryList.css 맨 아래에 추가 */
+.DiaryList .search {
+  width: 100%;
+  background-color: var(--sub-bg);
+  border: none;
+  border-radius: 5px;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  font-size: 20px;
+  outline: none;
+}
+
+.DiaryList .search::placeholder {
+  color: #888888;
+}

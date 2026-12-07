@@ -12,21 +12,30 @@ const Diary = () => {
   const nav = useNavigate()
   const curDiaryItem = useDiary(id)
 
-  useTitle(`${id}번의 감정일기 보기`)
+  useTitle(
+    curDiaryItem
+      ? `${getStringDate(new Date(curDiaryItem.createdDate))} 컨디션 기록`
+      : '오늘의 컨디션'
+  )
 
   if (!curDiaryItem) {
     return <div>불러오는 중....</div>
   }
+
   const { createdDate, emotionId, content } = curDiaryItem
-  const title = getStringDate(new Date(createdDate))
+  const title = `${getStringDate(new Date(createdDate))} 기록`
 
   return (
     <div>
       <Header
         leftChild={<Button text={"< 뒤로가기"} onClick={() => nav(-1)} />}
-        rightChild={<Button text={"수정하기"}
-          type="POSITIVE"
-          onClick={() => nav(`/edit/${id}`)} />}
+        rightChild={
+          <Button
+            text={"수정하기"}
+            type="POSITIVE"
+            onClick={() => nav(`/edit/${id}`)}
+          />
+        }
         title={title}
       />
       <Viewer emotionId={emotionId} content={content} />

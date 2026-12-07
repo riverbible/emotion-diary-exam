@@ -17,6 +17,6 @@ export const emotionList = [
   },
   {
     emotionId: 5,
-    emotionName: "완전 나쁨"
+    emotionName: "끔찍함"
   },
 ]
