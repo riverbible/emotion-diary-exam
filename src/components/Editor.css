@@ -39,3 +39,25 @@
   gap: 8px;
   justify-content: space-between;
 }
+
+/* 제목(h4)은 위에 두고, 아이콘 리스트는 한 줄(5칸)에 딱 맞게 배치 */
+.emotion-section {
+  display: block;
+}
+
+.emotion-list-wrapper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5개 아이콘을 정확히 5등분하여 한 줄로 배치 */
+  gap: 8px;
+}
+
+/* 만약 Editor.jsx에 .emotion-list-wrapper div를 아직 안 감쌌을 경우를 위한 대비 */
+.emotion-section:not(:has(.emotion-list-wrapper)) {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.emotion-section:not(:has(.emotion-list-wrapper)) h4 {
+  grid-column: 1 / -1; /* 제목만 맨 윗줄 전체 차지 */
+}

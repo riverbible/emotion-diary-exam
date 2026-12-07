@@ -2,16 +2,25 @@
   display: flex;
   align-items: center;
   padding: 20px 0;
-  justify-content: space-between;
+  border-bottom: 1px dashed var(--border);
+  margin-bottom: 20px;
 }
 
 .header_center {
   font-size: 25px;
   text-transform: capitalize;
-  /* width: 50%; */
+  width: 50%;
+  text-align: center;
 }
 
-.header_left,
+.header_left {
+  width: 25%;
+  display: flex;
+  justify-content: flex-start;
+}
+
 .header_right {
-  /* width: 25%; */
+  width: 25%;
+  display: flex;
+  justify-content: flex-end;
 }
