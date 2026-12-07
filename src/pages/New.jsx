@@ -14,7 +14,7 @@ const New = () => {
 
   const onSubmit = (input) => {
     onCreate(
-      input.createdDate.getTime(),
+      new Date(input.createdDate).getTime(),
       input.emotionId,
       input.content
     )

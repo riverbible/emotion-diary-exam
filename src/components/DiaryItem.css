@@ -1,44 +1,36 @@
 .DiaryItem {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--border);
+  gap: 16px;
+  padding: 16px 8px;
+  border-bottom: 1px dashed var(--border);
+  transition: background-color 0.15s ease;
+}
+
+.DiaryItem:hover {
+  background-color: var(--soft-bg);
+  border-radius: 12px;
 }
 
 .img-section {
-  min-width: 120px;
-  height: 80px;
+  min-width: 100px;
+  height: 76px;
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 5px;
+  border-radius: 14px;
   cursor: pointer;
 }
 
 .img-section img {
-  width: 50%;
+  width: 52%;
 }
 
-.img-section.bg-1 {
-  background-color: rgb(100, 201, 100);
-}
-
-.img-section.bg-2 {
-  background-color: rgb(157, 215, 114);
-}
-
-.img-section.bg-3 {
-  background-color: rgb(253, 206, 23);
-}
-
-.img-section.bg-4 {
-  background-color: rgb(253, 132, 70);
-}
-
-.img-section.bg-5 {
-  background-color: rgb(253, 86, 95);
-}
+.img-section.bg-1 { background-color: #64c964; }
+.img-section.bg-2 { background-color: #9dd772; }
+.img-section.bg-3 { background-color: #fdce17; }
+.img-section.bg-4 { background-color: #fd8446; }
+.img-section.bg-5 { background-color: #fd565f; }
 
 .info-section {
   flex: 1;
@@ -46,10 +38,11 @@
 }
 
 .info-section .content {
-  font-size: 18px;
+  font-size: 19px;
+  margin-top: 4px;
 }
 
 .info-section .created-date {
-  font-size: 25px;
+  font-size: 24px;
   font-weight: bold;
 }

@@ -32,7 +32,7 @@ const Edit = () => {
     if (window.confirm('컨디션 기록을 수정할까요?')) {
       onUpdate(
         id,
-        input.createdDate,
+        new Date(input.createdDate).getTime(),
         input.emotionId,
         input.content
       );
