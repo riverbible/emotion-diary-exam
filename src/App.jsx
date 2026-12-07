@@ -34,32 +34,59 @@ const mockData = [
 ]
 
 const reducer = (state, action) => {
+  let nextState;
   switch (action.type) {
     case "INIT":
-      return action.data;
+      return action.data
     case "CREATE":
-      return [action.data, ...state];
+      nextState = [action.data, ...state]
+      break;
     case "UPDATE":
-      return state.map((item) =>
-        String(item.id) === String(action.data.id) ?
+      nextState = state.map((item) =>
+        String(item.id) == String(action.data.id) ?
           action.data : item
       )
+      break;
     case "DELETE":
-      return state.filter(
+      nextState = state.filter(
         (item) => String(item.id) !== String(action.id)
       )
+      break;
+
     default: return state
   }
+  localStorage.setItem("diary", JSON.stringify(nextState))
+  return nextState
 }
 
 function App() {
-  const [data, dispatch] = useReducer(reducer, mockData);
-  const idRef = useRef(4);
+  const [data, dispatch] = useReducer(reducer, []);
+  const idRef = useRef(0);
   const [isDataLoaded, setIsDataLoaded] = useState(false)
   useEffect(() => {
+    const storedData = localStorage.getItem('diary')
+
+    if (!storedData) {
+      localStorage.setItem('diary', JSON.stringify([]))
+      setIsDataLoaded(true)
+      return
+    }
+    const parsedData = JSON.parse(storedData)
+    if (!Array.isArray(parsedData)) {
+      setIsDataLoaded(false)
+      return
+    }
+    let maxId = 0
+    parsedData.forEach((item) => {
+      if (Number(item.id) > maxId) {
+        maxId = Number(item.id)
+      }
+    })
+    idRef.current = maxId + 1;
+
     dispatch({
       type: "INIT",
-      data: mockData
+      data: parsedData
     })
     setIsDataLoaded(true)
   }, [])
