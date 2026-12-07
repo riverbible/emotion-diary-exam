@@ -34,9 +34,11 @@ const Home = () => {
       pivotDate.getMonth() + 1,
       0, 23, 59, 59
     )
-    return data.filter(
-      (item) => beginTime <= item.createdDate && endTime >= item.createdDate
-    )
+
+    return data.filter((item) => {
+      const itemTime = new Date(item.createdDate).getTime(); // 문자열이어도 숫자로 변환됨
+      return beginTime <= itemTime && itemTime <= endTime;
+    });
   }
 
   const monthlyData = getMonthlyData(pivotDate, data);
