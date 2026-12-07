@@ -5,6 +5,7 @@ import Button from '../components/Button';
 import { DiaryStateContext, DiaryDispatchContext } from '../App';
 import Editor from '../components/Editor';
 import UseDiary from '../hooks/useDiary';
+import useTitle from '../hooks/useTitle';
 
 const Edit = () => {
   const { id } = useParams();
@@ -12,6 +13,7 @@ const Edit = () => {
   const nav = useNavigate();
 
   const curDiaryItem = UseDiary(id)
+  useTitle(`${id}번의 감정일기 수정하기`)
 
   const onClickDelete = () => {
     if (window.confirm('일기를 정말 삭제할까요?')) {

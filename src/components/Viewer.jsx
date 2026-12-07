@@ -5,7 +5,7 @@ import { getEmotionImage } from '../util/getEmotionImage'
 
 const Viewer = ({ emotionId, content }) => {
   const emotionItem = emotionList.find(
-    (item) => String(item.emotionId)
+    (item) => String(item.emotionId) === String(emotionId)
   )
   return (
     <div className='Viewer'>
